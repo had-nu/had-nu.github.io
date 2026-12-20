@@ -87,6 +87,7 @@ header, footer, nav, .links, .row, .symbol, .writing li {
 header, footer, .row, .writing li { justify-content: space-between; gap: .6rem; }
 header { padding: 2.2rem 0 1.25rem; border-bottom: 1px solid var(--rule); }
 .name { color: var(--ink); font-size: 1.15rem; font-weight: 700; letter-spacing: -.025em; }
+header .name { display: inline-flex; align-items: center; gap: .65rem; }
 nav { gap: 1.45rem; font-size: .92rem; }
 nav a { color: var(--body); }
 nav a:last-child { color: var(--link); }
