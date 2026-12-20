@@ -3,125 +3,88 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>André Ataíde — Cyber Security Consultant & Advisor</title>
-    <meta name="description" content="Cyber security consultant & advisor. Security governance for regulated products — CRA compliance, release gates, and audit-ready evidence.">
+    <title>André Ataíde — Cyber Threat Intelligence &amp; Security Governance</title>
+    <meta name="description" content="André Ataíde, Cyber Security Consultant &amp; Advisor in Portugal. Threat intelligence tools, analyst mentoring and KustoLab, a hands-on SOC training lab.">
     <meta name="author" content="André Ataíde">
-    <meta property="og:title" content="André Ataíde">
-    <meta property="og:description" content="Cyber Security Consultant & Advisor · Intelligence-to-Operations bridging">
+    <meta name="theme-color" content="#171617">
+    <meta property="og:title" content="André Ataíde — Cyber Threat Intelligence &amp; Security Governance">
+    <meta property="og:description" content="André Ataíde, Cyber Security Consultant &amp; Advisor in Portugal. Threat intelligence tools, analyst mentoring and KustoLab, a hands-on SOC training lab.">
     <meta property="og:url" content="https://had-nu.github.io/">
     <meta property="og:type" content="website">
     <meta name="google-site-verification" content="cSHqbbo1yWuAj1-mi3I89e_GjhvPUDfbwB1fqi6XP1s" />
-    <link rel="stylesheet" href="css/site.css">
+    <link rel="stylesheet" href="css/portfolio.css">
 </head>
 <body>
+    <a class="skip" href="#main">Skip to content</a>
     <div class="container">
-
         <header>
-            <div><a href="/">André Ataíde</a></div>
-            <div class="breadcrumb"><a href="writing/index.html">writing</a></div>
+            <a class="name" href="./">André Ataíde</a>
+            <nav aria-label="Main">
+                <a href="#kustolab">KustoLab</a>
+                <a href="#writing">Writing</a>
+                <a href="root/">Root</a>
+                <a href="mailto:andre_ataide@proton.me">Email <svg class="icon external" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 18.5 5.5M5.5 5.5h13v13"/></svg></a>
+            </nav>
         </header>
-
-        <div class="intro">
-            <p>Cyber Security Consultant &amp; Advisor · Intelligence-to-Operations bridging</p>
-            <p class="text-muted">Portugal</p>
-            <div class="links">
-                <a href="root/">Root</a> ·
-                <a href="https://github.com/had-nu/">GitHub</a> ·
-                <a href="https://www.linkedin.com/in/andre-ataide/">LinkedIn</a> ·
-                <a href="https://medium.com/@hadnu">Medium</a> ·
-                <a href="https://mastodon.social/@hadnu">Mastodon</a> ·
-                <a href="mailto:andre_ataide@proton.me">Email</a>
-            </div>
-        </div>
-
-        <div class="about">
-            <p>I help technology teams prepare the evidence that regulators, auditors, and investors require — without slowing down delivery.</p>
-            <p>My work sits at the intersection of security governance, GRC, and engineering. I build systems that connect detection output, compliance controls, and release gates into audit trails that are ready when the regulator asks.</p>
-            <p>Everything I produce is grounded in the EU Cyber Resilience Act (CRA), ISO 27001, NIS2, and DORA.</p>
-        </div>
-
-        <div class="entries">
-
-            <h2 class="section-label">problems I solve</h2>
-
-            <div class="cards">
-
-                <div class="card">
-                    <h3>No active detection pipeline</h3>
-                    <p>Knowing a CVE exists in the NVD is not the same as knowing it is being actively exploited. Without correlation against CISA KEV, the CRA Article 14 notification clock starts running without the organisation knowing.</p>
+        <main id="main">
+            <section class="intro" aria-labelledby="headline">
+                <p class="role">Cyber Security Consultant &amp; Advisor <span>Portugal</span></p>
+                <h1 id="headline">Cyber threat <em>intelligence</em><br> <span>for security and risk teams.</span></h1>
+                <p class="about">I build tools for threat research and mentor analysts. Drawing on my experience in security engineering and governance, I teach teams how to weigh conflicting reports and explain when the evidence warrants action.</p>
+                <div class="links">
+                    <a href="https://github.com/had-nu/">GitHub <svg class="icon external" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 18.5 5.5M5.5 5.5h13v13"/></svg></a>
+                    <a href="https://www.linkedin.com/in/andre-ataide/">LinkedIn <svg class="icon external" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 18.5 5.5M5.5 5.5h13v13"/></svg></a>
+                    <a href="https://medium.com/@hadnu">Medium <svg class="icon external" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 18.5 5.5M5.5 5.5h13v13"/></svg></a>
+                    <a href="https://mastodon.social/@hadnu" rel="me">Mastodon <svg class="icon external" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 18.5 5.5M5.5 5.5h13v13"/></svg></a>
                 </div>
-
-                <div class="card">
-                    <h3>No decision evidence</h3>
-                    <p>Regulators do not ask for the patch — they ask for the record of who assessed the risk, when, with what criteria, and what was decided. A Jira ticket and a git commit are not that record.</p>
+            </section>
+            <section aria-labelledby="work-label">
+                <div class="row"><h2 class="label" id="work-label">CTI tools &amp; research</h2></div>
+                <div class="cards">
+                    <article class="card">
+                        <div class="symbol"><svg class="icon source" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5.5h11m-11 5h7m-7 5h5"/><circle cx="15" cy="14" r="4.3"/><path d="M18 17l3.5 3.5"/></svg><span>Research</span></div>
+                        <h3><a href="https://github.com/had-nu/signaldesk">SignalDesk <svg class="icon external" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 18.5 5.5M5.5 5.5h13v13"/></svg></a></h3>
+                        <p>I built SignalDesk so analysts can compare reports and record which sources support or contradict a claim.</p>
+                    </article>
+                    <article class="card">
+                        <div class="symbol"><svg class="icon feed" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g><path d="M3 7l9-4.3L21 7l-9 4.3L3 7ZM3 12l9 4.3 9-4.3M3 17l9 4.3 9-4.3"/></g></svg><span>Supply chain</span></div>
+                        <h3><a href="https://github.com/had-nu/misp-playground">MISP Playground <svg class="icon external" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 18.5 5.5M5.5 5.5h13v13"/></svg></a></h3>
+                        <p>I use this MISP environment to organise public threat feeds and investigate indicators linked to software supply chains.</p>
+                    </article>
                 </div>
-
-                <div class="card">
-                    <h3>Knowing ≠ demonstrating</h3>
-                    <p>An organisation can have solid internal processes and still fail CRA compliance — because it did not produce the artifacts the regulation requires as proof. Annex VII must exist on paper.</p>
+            </section>
+            <section id="kustolab" aria-labelledby="lab-label" class="practice">
+                <div class="row"><h2 class="label" id="lab-label">KustoLab</h2><span class="availability">SOC training · 6 simulated incidents</span></div>
+                <h3>Would you escalate this alert?</h3>
+                <p>I built KustoLab to teach incident triage. In the first investigation, your task is to write a handover the next analyst can act on.</p>
+                <div class="brief">
+                    <div class="stamp"><span>INC-001</span><span>09:18 UTC</span></div>
+                    <p>One IP address appears in failed sign-ins across several accounts. Did anyone get in? Cite the event that supports your decision and say what you’d check next.</p>
+                    <details>
+                        <summary>What I look for in your handover</summary>
+                        <p>Separate what the logs show from what you infer. If you find a successful sign-in, can you tell who used the account? Explain what evidence would change your assessment.</p>
+                    </details>
                 </div>
-
-            </div>
-
-            <h2 class="section-label">projects</h2>
-
-            <div class="cards">
-
-                <div class="card">
-                    <h3><a href="https://github.com/had-nu/wardex">Wardex</a></h3>
-                    <p>Risk-driven release gate engine. CRA Art. 14 notification artifacts, KEV correlation, and HMAC-chained audit trail.</p>
-                    <div class="entry-meta">
-                        <span class="tag">Go</span>
-                        <span class="status active">active</span>
-                    </div>
+                <div class="lab-links">
+                    <a class="action" href="https://github.com/had-nu/soc-training-lab#readme">Get started with KustoLab <svg class="icon external" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 18.5 5.5M5.5 5.5h13v13"/></svg></a>
+                    <a href="https://github.com/had-nu/soc-training-lab/blob/main/EXERCISES.md">View the workbook <svg class="icon external" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 18.5 5.5M5.5 5.5h13v13"/></svg></a>
                 </div>
-
-                <div class="card">
-                    <h3><a href="https://github.com/had-nu/gleipnir">Gleipnir</a></h3>
-                    <p>3CP reference implementation — tokenless, VRF-verified post-quantum provenance anchoring for chain of custody.</p>
-                    <div class="entry-meta">
-                        <span class="tag">Go</span>
-                        <span class="tag">post-quantum</span>
-                        <span class="status active">active</span>
-                    </div>
-                </div>
-
-                <div class="card">
-                    <h3><a href="https://github.com/had-nu/misp-playground">I2O (Intelligence-to-Operations)</a></h3>
-                    <p>Practical lab bridging CTI and operations — evolving from misp-playground into a full intelligence-to-operations workflow environment.</p>
-                    <div class="entry-meta">
-                        <span class="tag">Docker</span>
-                        <span class="tag">MISP</span>
-                        <span class="status active">active</span>
-                    </div>
-                </div>
-
-            </div>
-
-            <h2 class="section-label">latest writing</h2>
-
-            <div id="latest-writing">
-                <noscript>
-                    <p class="text-muted"><a href="https://medium.com/@hadnu">See all writing on Medium</a></p>
-                </noscript>
-            </div>
-
-        </div>
-
+                <p class="hint">Work offline without an account or Docker. Running KQL queries requires the optional Kusto engine.</p>
+            </section>
+            <section aria-labelledby="writing-label" class="writing" id="writing">
+                <div class="row"><h2 class="label" id="writing-label">Selected writing</h2><a href="https://hadnu.medium.com/">More on Medium <svg class="icon external" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 18.5 5.5M5.5 5.5h13v13"/></svg></a></div>
+                <ul>
+                    <li><div><a href="https://hadnu.medium.com/the-three-translations-of-risk-3090eb2921f5">The Three Translations of Risk <svg class="icon external" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 18.5 5.5M5.5 5.5h13v13"/></svg></a><p>How one intelligence assessment can inform a business decision, an engineering task and a record of risk.</p></div><span>Governance</span></li>
+                    <li><div><a href="https://hadnu.medium.com/prioritizing-adversaries-exposing-the-back-door-d503c44ff2cf">Prioritizing Adversaries, Exposing the Back Door <svg class="icon external" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 18.5 5.5M5.5 5.5h13v13"/></svg></a></div><span>Threat modelling</span></li>
+                    <li><div><a href="https://hadnu.medium.com/the-limits-of-self-attestation-86842dd950f6">The Limits of Self-Attestation <svg class="icon external" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 18.5 5.5M5.5 5.5h13v13"/></svg></a></div><span>Evidence</span></li>
+                    <li><div><a href="https://hadnu.medium.com/the-cost-of-the-decision-not-taken-1807badb6f78">The Cost of the Decision Not Taken <svg class="icon external" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 18.5 5.5M5.5 5.5h13v13"/></svg></a></div><span>Risk</span></li>
+                </ul>
+            </section>
+        </main>
         <footer>
-            <p>André Ataíde · Cyber Security Consultant &amp; Advisor</p>
-            <p><a href="mailto:andre_ataide@proton.me">andre_ataide@proton.me</a></p>
-            <p style="margin-top: 0.5rem;">
-                <a href="root/">Root</a> ·
-                <a href="https://github.com/had-nu/">GitHub</a> ·
-                <a href="https://www.linkedin.com/in/andre-ataide/">LinkedIn</a> ·
-                <a href="https://medium.com/@hadnu">Medium</a> ·
-                <a href="https://mastodon.social/@hadnu">Mastodon</a>
-            </p>
+            <a class="name" href="./">André Ataíde</a>
+            <a href="mailto:andre_ataide@proton.me">andre_ataide@proton.me <svg class="icon external" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 18.5 5.5M5.5 5.5h13v13"/></svg></a>
         </footer>
-
     </div>
-
-    <script src="js/main.js"></script>
 </body>
 </html>
