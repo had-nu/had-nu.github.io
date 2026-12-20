@@ -103,17 +103,23 @@ h1 {
     margin: 1.15rem 0 1.35rem;
     text-wrap: balance;
 }
-h1 span { color: var(--secondary); }
 h1 em {
     display: inline-block;
     font-style: normal;
     white-space: nowrap;
     color: #bd595b;
 }
-#work-label, #writing-label { display: inline-flex; align-items: center; gap: .75rem; }
-#work-label::before, #writing-label::before { content: ""; width: 1.4rem; height: 3px; background: var(--accent); }
+#research-label, #work-label, #writing-label { display: inline-flex; align-items: center; gap: .75rem; }
+#research-label::before, #work-label::before, #writing-label::before { content: ""; width: 1.4rem; height: 3px; background: var(--accent); }
 summary::marker { color: var(--detail); }
 .about { max-width: 63ch; font-size: 1.06rem; line-height: 1.65; }
+.about.lead { margin-bottom: .85rem; color: var(--ink); font-size: 1.15rem; text-wrap: balance; }
+.about, #research p { text-wrap: pretty; }
+#research { padding-bottom: 1.85rem; margin-bottom: 1.85rem; border-bottom: 1px solid var(--rule); scroll-margin-top: 1.4rem; }
+#research h3 { font-size: 1.18rem; line-height: 1.35; letter-spacing: -.015em; }
+#research a { color: var(--ink); }
+#research p span { white-space: nowrap; }
+#research p { margin-top: .55rem; max-width: 64ch; font-size: .98rem; }
 .links { gap: .65rem 1.5rem; margin-top: 1.32rem; font-size: .9rem; }
 .links a, nav a, .row a, .writing a { display: inline-flex; gap: .2em; align-items: center; }
 a svg { color: var(--detail); flex-shrink: 0; }
@@ -206,6 +212,7 @@ footer .name { font-size: .92rem; color: var(--muted); }
     header { padding: 1.5rem 0 1rem; }
     .intro { padding: 2.2rem 0 1.9rem; }
     .about { font-size: 1rem; }
+    .about.lead { font-size: 1.08rem; }
     .role { font-size: .86rem; }
     .cards { grid-template-columns: 1fr; }
     .card h3 { margin-top: .75rem; }
@@ -228,7 +235,7 @@ footer .name { font-size: .92rem; color: var(--muted); }
     .practice .row { gap: .4rem .8rem; }
     .availability { font-size: .765rem; }
     .lab-links { flex-direction: column; align-items: flex-start; }
-    nav { gap: 1.15rem; font-size: .86rem; }
+    nav { gap: .5rem 1rem; font-size: .86rem; }
     .links { font-size: .82rem; gap: .5rem .85rem; }
     .role { font-size: .83rem; }
     .role span::before { padding: 0 .38rem; }
@@ -238,7 +245,7 @@ footer .name { font-size: .92rem; color: var(--muted); }
     .card { padding: 1.16rem; }
 }
 @media (max-width: 350px) {
-    nav { gap: .72rem; }
+    nav { gap: .5rem .65rem; font-size: .79rem; }
     .action { padding-inline: .65rem; }
     .role { flex-direction: column; }
     .role span::before { content: none; }
