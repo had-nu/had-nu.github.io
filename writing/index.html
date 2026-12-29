@@ -1,30 +1,47 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Writing — André Ataíde</title>
-    <meta name="description" content="Articles and notes on GRC, Security Engineering, and Open Source.">
-    <meta name="author" content="André Ataíde">
-    <link rel="stylesheet" href="../css/site.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Writing — André Ataíde</title>
+  <meta name="author" content="André Ataíde">
+  <meta name="description" content="Essays on cyber threat intelligence, evidence and attribution by André Ataíde.">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="canonical" href="https://had-nu.github.io/writing/">
+  <link rel="stylesheet" href="/css/portfolio.css?v=bff5d0e">
+  <style>
+    h1 { font-family: Anton,sans-serif; text-transform: uppercase; margin: 2.5rem 0 1.8rem; letter-spacing: .01em; }
+    img.cover { display: block; width: 100%; height: auto; aspect-ratio: 2.55; object-fit: cover; margin-bottom: 1.35rem; }
+    .label { color: var(--detail); }
+    h2 { margin: .65rem 0; font-size: clamp(1.3rem,4vw,1.58rem); line-height: 1.32; text-wrap: balance; }
+    article { position: relative; }
+    article h2 a::after { content: ""; position: absolute; inset: 0; }
+    article:hover h2 a { text-decoration: underline; }
+    details { margin: 2.5rem 0; padding-top: 1.2rem; }
+    summary { font-size: 1rem; }
+    .entry { margin-top: 1.5rem; }
+    .entry h3 { font-size: 1.03rem; }
+    .entry p { font-size: .93rem; }
+    .entry-meta { color: var(--muted); font-size: .84rem; }
+  </style>
 </head>
 <body>
-    <div class="container">
-
-        <header>
-            <div><a href="/">André Ataíde</a></div>
-            <div class="breadcrumb">writing</div>
-        </header>
-
-        <div class="intro">
-            <p class="page-title">Writing</p>
-        </div>
-
-        <div class="entries">
-
-            <h2 class="section-label">Wardex</h2>
-
-            <div class="entry">
+  <div class="container">
+    <header>
+      <a class="name" href="/"><img src="/seal.svg" width="36" height="36" alt="">André Ataíde</a>
+      <nav aria-label="Main"><a href="/">Portfolio</a><a href="https://hadnu.medium.com/">Medium ↗</a></nav>
+    </header>
+    <main>
+      <h1>Writing</h1>
+      <article>
+        <img class="cover" width="1672" height="941" src="hipoteses-concorrentes/capa.webp" alt="">
+        <div class="row"><span class="label">Essay in Portuguese</span><time datetime="2026-12-29">29 Dec 2026</time></div>
+        <h2 lang="pt-PT"><a href="hipoteses-concorrentes/">O papel das hipóteses concorrentes na atribuição de ciberameaças</a></h2>
+        <p lang="pt-PT">Da interpretação dos vestígios digitais à redução da incerteza na investigação</p>
+      </article>
+      <details>
+        <summary>Wardex release notes</summary>
+        <div class="entry">
                 <h3><a href="wardex-v2.4.1-article.html">Wardex v2.4.1: Code Health Audit Wrap-Up and Sealed Release</a></h3>
                 <p>Three audit phases — security, tests, refactor — land in a maintenance release, anchored via the 3CP provenance flow.</p>
                 <div class="entry-meta">
@@ -87,20 +104,9 @@
                     <span>Jun 16, 2026</span>
                 </div>
             </div>
-
-        </div>
-
-        <footer>
-            <p>André Ataíde · Cyber Security Consultant &amp; Advisor</p>
-            <p><a href="mailto:andre_ataide@proton.me">andre_ataide@proton.me</a></p>
-            <p style="margin-top: 0.5rem;">
-                <a href="https://github.com/had-nu/">GitHub</a> ·
-                <a href="https://www.linkedin.com/in/andre-ataide/">LinkedIn</a> ·
-                <a href="https://medium.com/@hadnu">Medium</a> ·
-                <a href="https://mastodon.social/@hadnu">Mastodon</a>
-            </p>
-        </footer>
-
-    </div>
+      </details>
+    </main>
+    <footer><a class="name" href="/">André Ataíde</a><a href="mailto:andre_ataide@proton.me">andre_ataide@proton.me</a></footer>
+  </div>
 </body>
 </html>
