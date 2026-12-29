@@ -15,6 +15,17 @@
     <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" sizes="any">
     <link rel="stylesheet" href="css/portfolio.css?v=bff5d0e">
+    <style>
+        .featured-essay { position: relative; display: grid; grid-template-columns: 31% 1fr; align-items: center; gap: 1.4rem; }
+        .featured-essay img { display: block; width: 100%; height: 100%; min-height: 150px; object-fit: cover; object-position: 93% 50%; }
+        .featured-essay .label { color: var(--detail); display: block; margin-bottom: .45rem; font-size: .65rem; }
+        .featured-essay h3 a::after { content: ""; position: absolute; inset: 0; }
+        .featured-essay:hover h3 a { text-decoration: underline; }
+        @media (max-width: 600px) {
+            .featured-essay { grid-template-columns: 1fr; gap: 1rem; }
+            .featured-essay img { min-height: 0; height: auto; aspect-ratio: 2.4; }
+        }
+    </style>
 </head>
 <body>
     <a class="skip" href="#main">Skip to content</a>
@@ -47,8 +58,14 @@
             </section>
             <section id="research" aria-labelledby="research-label">
                 <div class="row"><h2 class="label" id="research-label">Research &amp; Intelligence</h2></div>
-                <h3><a href="https://hadnu.medium.com/the-limits-of-self-attestation-86842dd950f6">The Limits of Self-Attestation <svg class="icon external" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 18.5 5.5M5.5 5.5h13v13"/></svg></a></h3>
-                <p>What can an investigation establish without a malware sample? A closer look at the evidence in Microsoft’s account of the <span>Storm-2949</span> campaign.</p>
+                <div class="featured-essay">
+                    <img width="1672" height="941" src="writing/hipoteses-concorrentes/capa.webp" alt="">
+                    <div>
+                        <span class="label">Essay in Portuguese</span>
+                        <h3><a href="writing/hipoteses-concorrentes/" lang="pt-PT">O papel das hipóteses concorrentes na atribuição de ciberameaças</a></h3>
+                        <p>Two wallets received funds before a theft. What evidence would distinguish preparation from coincidence?</p>
+                    </div>
+                </div>
             </section>
             <section aria-labelledby="work-label">
                 <div class="row"><h2 class="label" id="work-label">Tools &amp; Resources</h2></div>
@@ -86,10 +103,12 @@
             <section aria-labelledby="writing-label" class="writing" id="writing">
                 <div class="row"><h2 class="label" id="writing-label">Selected Writing</h2><a href="https://hadnu.medium.com/">More on Medium <svg class="icon external" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 18.5 5.5M5.5 5.5h13v13"/></svg></a></div>
                 <ul>
+                    <li><div><a href="https://hadnu.medium.com/the-limits-of-self-attestation-86842dd950f6">The Limits of Self-Attestation <svg class="icon external" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 18.5 5.5M5.5 5.5h13v13"/></svg></a><p>What can an investigation establish without a malware sample? A closer look at the evidence in Microsoft’s account of the <span>Storm-2949</span> campaign.</p></div><span>Attribution</span></li>
                     <li><div><a href="https://hadnu.medium.com/prioritizing-adversaries-exposing-the-back-door-d503c44ff2cf">Prioritizing Adversaries, Exposing the Back Door <svg class="icon external" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 18.5 5.5M5.5 5.5h13v13"/></svg></a></div><span>Threat modelling</span></li>
                     <li><div><a href="https://hadnu.medium.com/the-three-translations-of-risk-3090eb2921f5">The Three Translations of Risk <svg class="icon external" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 18.5 5.5M5.5 5.5h13v13"/></svg></a></div><span>Governance</span></li>
                     <li><div><a href="https://hadnu.medium.com/the-cost-of-the-decision-not-taken-1807badb6f78">The Cost of the Decision Not Taken <svg class="icon external" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 18.5 5.5M5.5 5.5h13v13"/></svg></a></div><span>Risk</span></li>
                 </ul>
+                <a href="writing/">Writing archive <span aria-hidden="true">→</span></a>
             </section>
         </main>
         <footer>
