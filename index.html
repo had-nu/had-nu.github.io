@@ -26,6 +26,56 @@
             .featured-essay img { min-height: 0; height: auto; aspect-ratio: 2.4; }
         }
         .cards .workbench-card { grid-column: 1 / -1; }
+        .tool-menu { position: relative; margin: 0; padding: 0; border: 0; }
+        .tool-menu summary {
+            display: flex; align-items: center; gap: .55rem; min-height: 44px;
+            list-style: none; color: var(--ink); font-size: inherit;
+        }
+        .tool-menu summary::-webkit-details-marker { display: none; }
+        .tool-menu summary::after {
+            content: ""; width: .42rem; height: .42rem; margin: -.22rem .15rem 0 0;
+            border: solid var(--detail); border-width: 0 2px 2px 0; transform: rotate(45deg);
+        }
+        .tool-menu[open] summary::after { transform: rotate(225deg); margin-top: .22rem; }
+        .tool-menu summary:hover, .tool-menu[open] summary { color: var(--detail); }
+        .tool-menu ul {
+            position: absolute; z-index: 5; top: 100%; left: -.85rem; width: 16.5rem;
+            list-style: none; padding: .25rem; background: var(--surface);
+            border: 1px solid var(--rule); border-radius: .5rem; box-shadow: 0 .8rem 2rem #09060855;
+        }
+        .tool-menu li + li { border-top: 1px solid var(--rule); }
+        .tool-menu a {
+            display: flex; justify-content: space-between; gap: .7rem; min-height: 46px;
+            padding: .6rem .8rem; border-radius: .25rem; overflow-wrap: anywhere;
+        }
+        .tool-menu li:first-child a { font-weight: 700; color: var(--ink); }
+        .tool-menu a span { color: var(--detail); font-size: 1.05rem; }
+        .tool-menu a:hover, .tool-menu a:focus-visible {
+            background: var(--panel); color: var(--hover); text-decoration: none; outline-offset: -2px;
+        }
+        @media (max-width: 43rem) {
+            header nav { width: 100%; justify-content: space-between; gap: .25rem .7rem; }
+            header nav > a { min-height: 44px; }
+            .tool-menu ul { left: 0; }
+        }
+        @media (max-width: 30rem) {
+            header { position: relative; padding: 1rem 0 .4rem; gap: .15rem; }
+            header .name { min-height: 44px; font-size: 1.22rem; gap: .45rem; }
+            header .name img { width: 1.9rem; height: 1.9rem; }
+            header nav { font-size: .9rem; }
+            .tool-menu { position: absolute; top: 1rem; right: 0; }
+            .tool-menu ul { left: auto; right: 0; width: calc(100vw - 2.6rem); }
+        }
+        @media (max-width: 21.5rem) {
+            header .name { font-size: 1.08rem; }
+            header .name img { width: 1.6rem; height: 1.6rem; }
+            .tool-menu summary { font-size: .81rem; }
+        }
+        @media (max-width: 19rem) {
+            header nav { display: grid; grid-template-columns: repeat(4, auto); }
+            .tool-menu { position: relative; top: auto; grid-column: 1 / -1; }
+            .tool-menu ul { left: 0; right: auto; }
+        }
     </style>
 </head>
 <body>
@@ -37,8 +87,16 @@
                 André Ataíde
             </a>
             <nav aria-label="Main">
+                <details class="tool-menu">
+                    <summary>Tools &amp; Resources</summary>
+                    <ul>
+                        <li><a href="tools/forensics/">Web Forensic Workbench <span aria-hidden="true">→</span></a></li>
+                        <li><a href="#kustolab">KustoLab <span aria-hidden="true">↓</span></a></li>
+                        <li><a href="https://github.com/had-nu/signaldesk">SignalDesk <svg class="icon external" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 18.5 5.5M5.5 5.5h13v13"/></svg></a></li>
+                        <li><a href="https://github.com/had-nu/misp-playground">MISP Playground <svg class="icon external" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 18.5 5.5M5.5 5.5h13v13"/></svg></a></li>
+                    </ul>
+                </details>
                 <a href="#research">Research</a>
-                <a href="#kustolab">KustoLab</a>
                 <a href="#writing">Writing</a>
                 <a href="root/">Root</a>
                 <a href="mailto:andre_ataide@proton.me">Email <svg class="icon external" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 18.5 5.5M5.5 5.5h13v13"/></svg></a>
@@ -122,5 +180,20 @@
             <a href="mailto:andre_ataide@proton.me">andre_ataide@proton.me <svg class="icon external" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 18.5 5.5M5.5 5.5h13v13"/></svg></a>
         </footer>
     </div>
+    <script>
+        const tools = document.querySelector('.tool-menu');
+        document.addEventListener('click', event => {
+            if (!tools.contains(event.target) || event.target.closest('a')) tools.open = false;
+        });
+        document.addEventListener('focusin', event => {
+            if (!tools.contains(event.target)) tools.open = false;
+        });
+        document.addEventListener('keydown', event => {
+            if (event.key === 'Escape' && tools.open) {
+                tools.open = false;
+                tools.querySelector('summary').focus();
+            }
+        });
+    </script>
 </body>
 </html>
