@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#171617">
+  <title>Web Forensic Workbench — André Ataíde</title>
+  <meta name="description" content="Inspect local file bytes and UTF-8 text, locate invisible characters and compute SHA-256 in your browser.">
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../css/portfolio.css">
+  <link rel="stylesheet" href="workbench.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to workbench</a>
+  <div class="shell">
+    <header>
+      <a class="name" href="../../"><img src="../../seal.svg" width="36" height="36" alt="">André Ataíde</a>
+      <a class="back" href="../../#work-label"><span aria-hidden="true">←</span> Tools &amp; Resources</a>
+    </header>
+    <main id="main">
+      <div class="intro-line">
+        <p class="label kicker">Digital forensics</p>
+        <span class="privacy"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>Local processing</span>
+      </div>
+      <h1>Web Forensic <em>Workbench</em></h1>
+      <p class="lede">Inspect bytes, reveal invisible characters and calculate a SHA-256 digest in your browser.</p>
+      <noscript>JavaScript is required for local inspection.</noscript>
+      <div id="actions" class="line">
+        <h2 id="source-title">Input</h2>
+        <div class="actions">
+          <button id="sample" type="button" class="quiet">Load example</button>
+          <button id="reset" type="button" class="quiet" disabled>
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 7h18M9 7V4h6v3m-9 0 1 14h10l1-14m-8 4v6m4-6v6"/></svg>Clear session
+          </button>
+        </div>
+      </div>
+      <div id="input-panel" class="frame">
+        <textarea id="input" rows="5" spellcheck="false" autocomplete="off" autocapitalize="off" autocorrect="off" placeholder="Paste or type plain text here…" aria-label="Text to inspect" aria-describedby="scope" translate="no"></textarea>
+        <div class="line toolbar">
+          <input type="file" id="file" hidden>
+          <button type="button" id="choose"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 20h16V8l-5-5H4zM14 3v6h6M9 14h6m-3-3v6"/></svg>Import file</button>
+          <span id="size">Up to 4 MiB</span>
+          <button type="button" class="primary" id="run" disabled>Inspect text <span aria-hidden="true">→</span></button>
+        </div>
+      </div>
+      <p id="scope" class="hint">Import the original to hash its exact bytes. Pasted text is hashed as UTF-8 after the browser receives it.</p>
+      <div role="status" id="status" aria-live="polite"></div>
+      <div id="result" translate="no" hidden>
+        <div class="frame">
+          <div class="source">
+            <h3 id="filename" dir="ltr"></h3>
+            <span id="date"></span>
+          </div>
+          <dl id="metrics"></dl>
+          <div class="digest">
+            <span class="label">SHA-256</span><code id="digest"></code>
+          </div>
+          <p class="hint" id="origin"></p>
+        </div>
+        <div id="views" class="line">
+          <div role="group" aria-label="Inspection view" class="switch">
+            <button type="button" data-view="hex" aria-pressed="true" aria-controls="panel">Hex</button>
+            <button type="button" data-view="text" aria-pressed="false" aria-controls="panel">Text</button>
+            <button type="button" data-view="unicode" aria-pressed="false" aria-controls="panel">Unicode <span id="badge"></span></button>
+          </div>
+          <span id="encoding"></span>
+        </div>
+        <section id="panel" class="frame" aria-label="Inspection" tabindex="-1">
+          <div id="view" tabindex="0" role="region" aria-label="Inspection data"></div>
+          <div class="line pages">
+            <span id="range" aria-live="polite"></span>
+            <div class="pager" id="pager">
+              <button type="button" id="prev" aria-label="Previous page">←</button>
+              <label>Page <input id="page" type="number" inputmode="numeric" min="1" autocomplete="off"></label>
+              <span id="pages"></span>
+              <button type="button" id="next" aria-label="Next page">→</button>
+            </div>
+          </div>
+        </section>
+        <p id="explain" class="hint"></p>
+        <div class="line report">
+          <div><h2>Inspection report</h2><p id="export-note" class="hint"></p></div>
+          <div class="actions">
+            <button type="button" id="json">Export JSON</button>
+            <button type="button" id="txt">Export TXT</button>
+          </div>
+        </div>
+      </div>
+      <details>
+        <summary>What stays on this device?</summary>
+        <p>Analysis runs in this tab. The workbench sends no input, hashes or reports over the network. Only select files you intend to inspect. Use a trusted device and browser.</p>
+        <p>Clear session removes the current input and results from the page. It cannot guarantee erasure from memory, your clipboard, browser history or downloaded files. Keep originals separately.</p>
+      </details>
+    </main>
+    <footer><span>André Ataíde</span><span>Web Forensic Workbench <span class="build">P0</span></span></footer>
+  </div>
+</body>
+</html>
