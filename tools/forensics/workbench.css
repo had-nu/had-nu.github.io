@@ -16,6 +16,8 @@ svg { width: 1.12rem; height: 1.12rem; fill: none; stroke: currentColor; stroke-
 .privacy svg { color: var(--detail); width: .98rem; }
 h1 { font: 400 clamp(2.4rem, 6.4vw, 4rem)/1.12 "Anton", "DM Sans", sans-serif; text-transform: uppercase; margin: .8rem 0; letter-spacing: .005em; }
 h1 em { color: #d26b69; }
+h1 { --stamp: clamp(4rem, 10.6vw, 6.875rem); position: relative; padding-right: calc(var(--stamp) + .8rem); }
+.workbench-stamp { position: absolute; width: var(--stamp); height: auto; right: 0; top: 50%; transform: translateY(-50%); }
 .lede { font-size: 1.06rem; max-width: 75ch; text-wrap: pretty; }
 h2, h3 { font: 700 1.15rem/1.35 "DM Sans", sans-serif; color: var(--ink); letter-spacing: -.02em; }
 #actions { margin: 1.8rem 0 .45rem; }
@@ -116,7 +118,7 @@ summary { color: var(--link); width: fit-content; }
     .kicker { font-size: .65rem; gap: .45rem; }
     .kicker::before { width: 1rem; }
     .intro-line { margin-top: 1.65rem; }
-    h1 { font-size: clamp(2.5rem, 12vw, 3.3rem); }
+    h1 { --stamp: min(19vw, 5.6rem); font-size: min(12vw, 3.3rem); }
     .lede { font-size: 1rem; }
     button, .switch button { padding-inline: .7rem; }
     .actions, .toolbar, .pager { gap: .5rem; }
@@ -137,6 +139,9 @@ summary { color: var(--link); width: fit-content; }
     .markers td:last-child { display: flex; align-items: center; gap: .75rem; }
     .pager { font-size: .8rem; }
     footer { font-size: .78rem; }
+}
+@media (min-width: 569px) and (max-width: 610px) {
+    h1 { --stamp: 4rem; font-size: 7.8vw; }
 }
 @media (max-width: 365px) {
     .shell { width: calc(100% - 1.6rem); }
