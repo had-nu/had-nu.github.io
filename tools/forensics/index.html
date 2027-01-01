@@ -21,8 +21,8 @@
   <link rel="canonical" href="https://had-nu.github.io/tools/forensics/">
   <link rel="icon" href="workbench-stamp.svg" type="image/svg+xml" sizes="any">
   <link rel="stylesheet" href="../../css/portfolio.css">
-  <link rel="stylesheet" href="workbench.css?v=stamp1">
-  <script type="module" src="app.js"></script>
+  <link rel="stylesheet" href="workbench.css?v=p1">
+  <script type="module" src="app.js?v=p1"></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to workbench</a>
@@ -37,7 +37,7 @@
         <span class="privacy"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>Local processing</span>
       </div>
       <h1>Web Forensic <em>Workbench</em><img class="workbench-stamp" src="workbench-stamp.svg" width="110" height="97" alt=""></h1>
-      <p class="lede">Inspect bytes, reveal invisible characters and calculate a SHA-256 digest in your browser.</p>
+      <p class="lede">Inspect bytes, reveal invisible characters, compare inputs and preserve SHA-256 provenance, directly in your browser.</p>
       <noscript>JavaScript is required for local inspection.</noscript>
       <div id="actions" class="line">
         <h2 id="source-title">Input</h2>
@@ -53,11 +53,11 @@
         <div class="line toolbar">
           <input type="file" id="file" hidden>
           <button type="button" id="choose"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 20h16V8l-5-5H4zM14 3v6h6M9 14h6m-3-3v6"/></svg>Import file</button>
-          <span id="size">Up to 4 MiB</span>
+          <span id="size">Drop one file here · 4 MiB max</span>
           <button type="button" class="primary" id="run" disabled>Inspect text <span aria-hidden="true">→</span></button>
         </div>
       </div>
-      <p id="scope" class="hint">Import the original to hash its exact bytes. Pasted text is hashed as UTF-8 after the browser receives it.</p>
+      <p id="scope" class="hint">Import or drop the original to hash its exact bytes. Pasted text is hashed as UTF-8 after the browser receives it.</p>
       <div role="status" id="status" aria-live="polite"></div>
       <div id="result" translate="no" hidden>
         <div class="frame">
@@ -100,13 +100,71 @@
           </div>
         </div>
       </div>
+      <section id="operations" hidden>
+        <h2>Analysis tools</h2>
+        <details class="tool-section">
+          <summary>Compare two inputs</summary>
+          <p>Compare aligned byte offsets, including invisible differences. Insertions shift later positions; this is not an edit-distance diff.</p>
+          <div class="frame tool-body">
+            <textarea id="compare-text" rows="3" placeholder="Paste a second text sample…" aria-label="Second input" spellcheck="false" autocomplete="off"></textarea>
+            <div class="actions"><button id="compare-run" type="button">Compare text</button><button id="compare-choose" type="button">Compare file</button><input id="compare-file" type="file" hidden></div>
+            <pre id="compare-output" class="tool-output" aria-live="polite"></pre>
+          </div>
+        </details>
+        <details class="tool-section">
+          <summary>Frequencies and recurring patterns</summary>
+          <p>Count bytes, Unicode code points, adjacent byte pairs and repeated lines. Repetition alone does not demonstrate concealment.</p>
+          <div class="frame tool-body">
+            <button type="button" id="freq-run">Calculate frequencies</button>
+            <div id="freq-output" class="tool-output" aria-live="polite"></div>
+          </div>
+        </details>
+        <details class="tool-section">
+          <summary>Transform input</summary>
+          <p>The inspected source remains unchanged. Each transformation creates a separate derived file with its own SHA-256.</p>
+          <div class="frame tool-body">
+            <div class="actions"><label for="transform-op">Operation</label><select id="transform-op"><option value="base64-encode">Encode Base64</option><option value="base64-decode">Decode Base64</option><option value="hex-encode">Encode hex</option><option value="hex-decode">Decode hex</option><option value="reverse-text">Reverse Unicode code points</option></select><button id="transform-run" type="button">Transform</button><button id="derived-download" type="button" disabled>Download derived bytes</button></div>
+            <pre id="transform-output" class="tool-output" aria-live="polite"></pre>
+          </div>
+        </details>
+        <details class="tool-section">
+          <summary>PNG screenshot crop</summary>
+          <p>Import or paste a PNG screenshot into the main input, then open it here. Drag a rectangle or enter pixel coordinates. The original stays unchanged.</p>
+          <div class="frame tool-body">
+            <button id="crop-load" type="button">Open inspected PNG</button>
+            <p id="crop-status" role="status"></p>
+            <div id="crop-controls" hidden>
+              <canvas id="crop-canvas" aria-label="Screenshot preview; set crop with pointer or coordinate fields"></canvas>
+              <div class="crop-grid">
+                <label>X <input id="crop-x" type="number" min="0" value="0"></label>
+                <label>Y <input id="crop-y" type="number" min="0" value="0"></label>
+                <label>Width <input id="crop-w" type="number" min="1"></label>
+                <label>Height <input id="crop-h" type="number" min="1"></label>
+              </div>
+              <div class="actions"><button id="crop-run" type="button">Create crop</button><button id="crop-download" type="button" disabled>Download PNG</button></div>
+              <pre id="crop-output" class="tool-output" aria-live="polite"></pre>
+            </div>
+          </div>
+        </details>
+        <section class="tool-section">
+          <h2>Session log</h2>
+          <p class="hint">Records source and derived hashes, UTC times, parameters and results. Log data remains in memory. Up to 100 operations per session.</p>
+          <p id="journal-status" class="hint"></p>
+          <ol id="journal-list"></ol>
+          <div class="actions"><button id="journal-json" type="button">Export log JSON</button><button id="journal-txt" type="button">Export log TXT</button><button id="journal-md" type="button">Export log Markdown</button></div>
+        </section>
+      </section>
+      <details>
+        <summary>Optional local command-line toolkit</summary>
+        <p>For more specialised analysis, the Alpine CLI profile runs in Docker on your computer, independently of this page. <a href="https://github.com/had-nu/had-nu.github.io/tree/main/tools/forensics/cli" rel="noopener noreferrer">Read the setup and isolation instructions.</a> <a href="forensic-cli-profile.zip" download>Download the CLI build profile.</a> No Linux environment launches in the browser.</p>
+      </details>
       <details>
         <summary>What stays on this device?</summary>
         <p>Analysis runs in this tab. The workbench sends no input, hashes or reports over the network. Only select files you intend to inspect. Use a trusted device and browser.</p>
         <p>Clear session removes the current input and results from the page. It cannot guarantee erasure from memory, your clipboard, browser history or downloaded files. Keep originals separately.</p>
       </details>
     </main>
-    <footer><span>André Ataíde</span><span>Web Forensic Workbench <span class="build">P0</span></span></footer>
+    <footer><span>André Ataíde</span><span>Web Forensic Workbench <span class="build">P1</span></span></footer>
   </div>
 </body>
 </html>

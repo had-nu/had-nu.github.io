@@ -5,6 +5,7 @@ export const reportLimit = 1000;
 
 export function provenance(kind) {
   if (kind === 'file') return 'SHA-256 covers the original file bytes, including any line endings and byte order mark.';
+  if (kind === 'clipboard-image') return 'SHA-256 covers the PNG bytes exposed by the browser clipboard; these may differ from the original capture file.';
   if (kind === 'example') return 'Synthetic example. SHA-256 covers the UTF-8 bytes of the sample.';
   return 'SHA-256 covers the UTF-8 representation received in this text field. The source file or clipboard may differ.';
 }
@@ -32,7 +33,7 @@ export function formatReport(report, type) {
   }
   const { source, result, parameters } = report;
   const lines = [
-    'Web Forensic Workbench / P0', 'Operation: ' + report.operation,
+    'Web Forensic Workbench / P1', 'Operation: ' + report.operation,
     'Inspection UTC: ' + report.inspectionUtc, 'Export UTC: ' + report.exportUtc,
     'Input: ' + safeName(source.name), 'Source type: ' + source.kind,
     'Bytes: ' + source.sizeBytes, 'SHA-256: ' + source.sha256, source.scope,

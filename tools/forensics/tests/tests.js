@@ -1,3 +1,4 @@
+import { transform, compareBytes, compareLines, frequencies, strictText, validateCrop } from '../core/operations.js';
 import { asBytes, checkSize, inspect, limit, findings, textWindow, hexRows } from '../core/inspect.js';
 import { makeReport, formatReport } from '../core/export.js';
 import { safeName, ucdVersion } from '../core/unicode.js';
@@ -150,6 +151,44 @@ await test('Clear can interrupt a pending inspection', async () => {
   const result = inspect(asBytes('abc'),file,task.signal);
   task.abort();
   await rejects(() => result,'AbortError');
+});
+await test('P1: byte comparison includes missing offsets and invisible bytes', () => {
+  const a=asBytes('a\u200bb'),b=asBytes('ab');
+  const r=compareBytes(a,b);
+  equal([r.differingOffsets,r.first,r.last,r.identical],[4,1,4,false]);
+  equal(compareBytes(a,a).identical,true);
+});
+await test('P1: LF-aligned line comparisons retain CR', () => {
+  const r=compareLines('a\r\nb','a\nb\nc');
+  equal([r.leftLines,r.rightLines,r.differingLines],[2,3,2]);
+});
+await test('P1: byte, pair, Unicode and repeated-line frequency', () => {
+  const r=frequencies(asBytes('aa\naa\n😀'),'aa\naa\n😀');
+  equal(r.bytes.rows[0],{value:'61',count:4});
+  equal(r.adjacentBytePairs.rows.find(x=>x.value==='6161'),{value:'6161',count:2});
+  equal(r.characters.rows[0],{value:'U+0061',count:4});
+  equal(r.repeatedLines.rows[0].count,2);
+});
+await test('P1: canonical Base64 and hexadecimal round-trip', () => {
+  const input=asBytes('A😀\u200B');
+  for(const [enc,dec] of [['base64-encode','base64-decode'],['hex-encode','hex-decode']]){
+    equal([...transform(transform(input,enc),dec)],[...input]);
+  }
+});
+await test('P1: malformed encodings rejected, including invalid padding bits', async () => {
+  for(const bad of ['YQ=','Y===','YR==','!!AA'])await rejects(()=>transform(asBytes(bad),'base64-decode'),'Error');
+  for(const bad of ['A','GG'])await rejects(()=>transform(asBytes(bad),'hex-decode'),'Error');
+});
+await test('P1: reversal by code point, no byte mutation', () => {
+  const a=asBytes('A😀B');const before=a.slice();
+  equal(strictText(transform(a,'reverse-text')),'B😀A');equal([...a],[...before]);
+});
+await test('P1: oversized transformed output rejected', async () => {
+  await rejects(()=>transform(new Uint8Array(limit),'hex-encode'),'RangeError');
+});
+await test('P1: crop rectangles are bounded and non-empty', async () => {
+  equal(validateCrop(10,10,{x:1,y:2,w:3,h:4}),{x:1,y:2,w:3,h:4});
+  await rejects(()=>validateCrop(10,10,{x:9,y:2,w:3,h:4}),'Error');
 });
 summary.textContent = passed + ' passed · ' + failed + ' failed';
 summary.dataset.result = failed ? 'fail' : 'pass';

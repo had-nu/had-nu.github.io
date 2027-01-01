@@ -1,0 +1,60 @@
+name: Forensic CLI image
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "tools/forensics/cli/**"
+      - ".github/workflows/forensic-cli.yml"
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Build pinned Alpine CLI
+        run: docker build --platform linux/amd64 --tag forensic-workbench:1.0-alpine tools/forensics/cli
+      - name: Verify synthetic data, isolation and tool availability
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "${RUNNER_TEMP}/forensic-test/evidence" "${RUNNER_TEMP}/forensic-test/work"
+          printf abc > "${RUNNER_TEMP}/forensic-test/evidence/fixture.bin"
+          docker run --rm --network none --read-only --cap-drop ALL --security-opt no-new-privileges \
+            --pids-limit 64 --memory 384m --cpus 1 --tmpfs /tmp:rw,noexec,nosuid,nodev,size=64m \
+            --user "$(id -u):$(id -g)" \
+            --mount "type=bind,source=${RUNNER_TEMP}/forensic-test/evidence,target=/evidence,readonly" \
+            --mount "type=bind,source=${RUNNER_TEMP}/forensic-test/work,target=/work" \
+            forensic-workbench:1.0-alpine sh -eu -c '
+              for t in file xxd strings sha256sum cmp base64 exiftool 7z unzip jq openssl; do command -v "$t"; done
+              test "$(sha256sum /evidence/fixture.bin | cut -d " " -f1)" = ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad
+              test "$(xxd -p /evidence/fixture.bin)" = 616263
+              test "$(base64 /evidence/fixture.bin)" = YWJj
+              test "$(printf "{\"a\":1}" | jq .a)" = 1
+              cp /evidence/fixture.bin /work/copy.bin
+              cmp /evidence/fixture.bin /work/copy.bin
+              if touch /evidence/should-not-exist; then exit 1; fi
+              if touch /should-not-exist; then exit 1; fi
+              test -z "$(ip route | grep "^default" || true)"
+              cat /usr/local/share/forensic-workbench/packages.txt
+            '
+          cmp "${RUNNER_TEMP}/forensic-test/evidence/fixture.bin" "${RUNNER_TEMP}/forensic-test/work/copy.bin"
+          test ! -e "${RUNNER_TEMP}/forensic-test/evidence/should-not-exist"
+      - name: Export image and manifest
+        run: |
+          set -euo pipefail
+          mkdir -p artifact
+          docker save forensic-workbench:1.0-alpine | gzip -n > artifact/forensic-workbench-alpine-amd64.tar.gz
+          docker run --rm --network none --read-only forensic-workbench:1.0-alpine cat /usr/local/share/forensic-workbench/packages.txt > artifact/packages.txt
+          cp tools/forensics/cli/run.sh tools/forensics/cli/README.md artifact/
+          ( cd artifact && sha256sum forensic-workbench-alpine-amd64.tar.gz > SHA256SUMS )
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: forensic-workbench-alpine-amd64
+          path: artifact/
+          retention-days: 14
+          compression-level: 0

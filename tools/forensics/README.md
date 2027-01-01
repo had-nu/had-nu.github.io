@@ -1,4 +1,4 @@
-# Web Forensic Workbench · P0
+# Web Forensic Workbench · P1
 
 Inspect one local file or a text sample. Start with **Load example**, open **Unicode**, then select the bytes next to **ZERO WIDTH SPACE**. The hex view highlights `E2 80 8B` starting at byte 23. **Clear session** returns to the input screen.
 
@@ -32,10 +32,23 @@ After static assets load, inspection and downloads run in this tab. The CSP bloc
 - `core/unicode.js` provides the marker table. `core/export.js` constructs and serializes the inspection record.
 - `tests/` uses synthetic fixtures and browser APIs. No real investigation data is included.
 
-From the portfolio root, run `python3 -m http.server 8000 --bind 127.0.0.1` for local review. Visit <http://127.0.0.1:8000/tools/forensics/tests/> for 19 checks. Visit <http://127.0.0.1:8000/tools/forensics/> for the interface.
+From the portfolio root, run `python3 -m http.server 8000 --bind 127.0.0.1` for local review. Visit <http://127.0.0.1:8000/tools/forensics/tests/> for 27 checks. Visit <http://127.0.0.1:8000/tools/forensics/> for the interface.
 
-Verified in Chromium 138 on a local static copy and in the standalone HTML. Tests covered known SHA-256 values, multibyte offsets, Unicode markers, invalid encodings, dense and sparse input, hostile-looking synthetic markup, both downloads, cancellation and offline operation. The local static copy was also tested with a 4 MiB file and oversized input. Responsive checks used browser widths from 320 to 1,280 CSS pixels. Physical phones, Safari, Firefox and the hosted deployment remain unverified.
+P0 and P1 verified in Chromium 138 on a local static copy. The P0 standalone HTML was also verified. Tests covered known SHA-256 values, multibyte offsets, Unicode markers, invalid encodings, dense and sparse input, hostile-looking synthetic markup, both downloads, cancellation and offline operation. The local static copy was also tested with a 4 MiB file and oversized input. Responsive checks used browser widths from 320 to 1,280 CSS pixels. Physical phones, Safari, and Firefox remain unverified.
 
 ## Scope
 
-There are no experimental integrations enabled. Comparison, frequencies, transformations, operation history and capture belong to a future review. TERMINUS integration and any local alternative are separate decisions. The workbench operates independently today.
+There are no experimental integrations enabled. The workbench operates independently of any command-line runtime.
+
+## P1 · Practical analysis
+
+- Drop exactly one file into the input panel. The page prevents navigation on all drops, rejects folders, multiple files and oversized inputs, and never opens imported content as executable HTML. A PNG from the clipboard may be pasted into the empty input; its digest covers the clipboard bytes actually supplied by the browser, not necessarily the original screenshot.
+- Compare a second explicitly imported file or text sample at aligned, zero-based byte offsets (including insertions/deletions as positional differences). When both are valid UTF-8 and at most 1 Mi UTF-16 units, compare exact LF-separated lines at aligned line numbers. No alignment or edit-distance inference is applied.
+- Calculate complete byte frequencies, overlapping adjacent-byte pairs, and Unicode code-point frequencies for valid UTF-8. Repeated-line counts are exact for text up to 1 Mi UTF-16 units. The interface displays bounded previews; the log retains all byte counts and up to 100 details for other frequency results. Raw repeated-line previews are not exported.
+- Explicit Base64 and hexadecimal encoding/decoding and Unicode-code-point reversal produce a separate download with its own SHA-256. Base64 requires its standard canonical alphabet and padding; decoders ignore only ASCII spaces, tabs, CR and LF. Invalid data is rejected. No Unicode normalization or grapheme reversal. Source and generic derivative are limited to 4 MiB.
+- Crop a static PNG selected as the input. The screenshot must be at most 4 MiB, 4096 pixels per side and 8 megapixels. The crop is a browser-rendered PNG derivative with its own hash (maximum 36 MiB), exact coordinates and source hash in the log. It is not a byte-preserving PNG transformation; ancillary metadata is not copied. The original remains untouched. No screen recording or automatic capture.
+- Export the session log as JSON, TXT or Markdown. It retains source hashes, UTC times, operation parameters, bounded results and failed operation messages, up to 100 entries. No persistent storage. The existing per-source inspection reports remain available; session exports can contain sensitive file names and positions.
+
+P2 decision: TERMINUS is a separate experimental x86 browser emulator, not a component of this page. Its project documents file transfer, filesystem isolation and resource controls as unfinished, so the existing P0 shell is not suitable for importing evidence here. No WASM runtime, remote CLI or VM is embedded in the Workbench. See the separate local CLI profile for the alternative.
+
+For the synthetic browser integration checks, install Playwright for Python plus Pillow in an isolated virtual environment, install Chromium with Playwright, and execute `python3 tools/forensics/tests/browser-p1.py` from the portfolio checkout. Set `CHROMIUM_PATH` to an already installed Chromium executable if needed. No investigation data is used.

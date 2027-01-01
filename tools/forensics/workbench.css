@@ -150,3 +150,24 @@ summary { color: var(--link); width: fit-content; }
     .pager input { width: 4.3rem; }
     .pager { gap: .32rem; }
 }
+
+/* P1: bounded, explicit local analysis tools. */
+#operations { margin-top: 2rem; }
+.tool-section { margin-top: 1.15rem; }
+.tool-section summary { cursor: pointer; font-weight: 650; }
+.tool-body { margin-top: .75rem; padding: 1rem; }
+.tool-body textarea { display: block; width: 100%; margin-bottom: .8rem; }
+.tool-body .actions { justify-content: flex-start; flex-wrap: wrap; }
+.tool-body select, .crop-grid input { padding: .5rem; border: 1px solid var(--rim); border-radius: .3rem; background: var(--page); color: var(--body); max-width: 100%; font: inherit; }
+.tool-output { margin: .8rem 0 0; color: var(--body); font: .85rem/1.6 var(--mono); white-space: pre-wrap; overflow-wrap: anywhere; max-height: 23rem; overflow: auto; }
+.tool-output:empty { display: none; }
+.tool-output table { width: 100%; border-collapse: collapse; }
+.tool-output th, .tool-output td { padding: .25rem .4rem; border-bottom: 1px solid var(--rule); text-align: left; }
+.tool-output h3 { margin-top: .75rem; font-size: .95rem; }
+#input-panel.drop-active { outline: 2px solid var(--link); outline-offset: 3px; }
+#crop-canvas { display: block; max-width: 100%; height: auto; touch-action: none; cursor: crosshair; }
+.crop-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: .55rem; margin: .75rem 0; }
+.crop-grid label { min-width: 0; color: var(--muted); font-size: .82rem; }
+.crop-grid input { width: 100%; }
+#journal-list { max-height: 15rem; overflow: auto; padding-left: 1.5rem; font: .8rem/1.6 var(--mono); overflow-wrap: anywhere; }
+@media(max-width:610px){ .crop-grid {grid-template-columns: repeat(2,1fr)} .tool-body {padding:.7rem} }

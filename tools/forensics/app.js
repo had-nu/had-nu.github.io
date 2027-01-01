@@ -1,3 +1,4 @@
+import { clearTools, setSource } from './p1-ui.js';
 import { markerStep, hexStep, textStep, inspect, asBytes, checkSize, hexRows, textWindow, findings, hex } from './core/inspect.js';
 import { reportLimit, makeReport, formatReport, provenance } from './core/export.js';
 import { safeName } from './core/unicode.js';
@@ -38,11 +39,12 @@ function controls() {
   input.readOnly = busy;
   byId('run').disabled = busy || !input.value.length;
   byId('reset').disabled = !busy && !current && !input.value.length && !byId('status').classList.contains('error');
-  byId('size').textContent = input.value ? number(input.value.length) + ' UTF-16 units · 4 MiB max' : 'Up to 4 MiB';
+  byId('size').textContent = input.value ? number(input.value.length) + ' UTF-16 units · 4 MiB max' : 'Drop one file here · 4 MiB max';
 }
 
 function clearSession(announce = true) {
   pending?.abort();
+  clearTools();
   pending = current = selected = null;
   pages = { hex: 0, text: 0, unicode: 0 };
   mode = 'hex';
@@ -69,7 +71,7 @@ async function start(kind, value) {
   status('Inspecting locally…');
   try {
     let bytes, name;
-    if (kind === 'file') {
+    if (kind === 'file' || kind === 'clipboard-image') {
       checkSize(value.size);
       name = value.name;
       bytes = new Uint8Array(await value.arrayBuffer());
@@ -84,6 +86,7 @@ async function start(kind, value) {
     current = inspected;
     input.value = '';
     showResult();
+    setSource(inspected);
   } catch (error) {
     if (pending !== task) return;
     status(error instanceof DOMException ? 'Unable to read or inspect this input. Check file access and try again.' : error.message, true);
@@ -270,6 +273,8 @@ function download(type) {
 input.addEventListener('input', () => { status(''); controls(); });
 input.addEventListener('paste', event => {
   if (!event.clipboardData) return;
+  const screenshot = [...event.clipboardData.files].find(f=>f.type==='image/png');
+  if(screenshot && !input.value && !current && !pending){event.preventDefault();start('clipboard-image',screenshot);return;}
   const pasted = event.clipboardData.getData('text/plain');
   try {
     checkSize(pasted.length);
@@ -301,5 +306,21 @@ byId('page').addEventListener('keydown', e => {
 });
 for (const type of ['json', 'txt']) byId(type).addEventListener('click', () => download(type));
 window.addEventListener('pagehide', () => clearSession(false));
+const dropPanel=byId('input-panel');
 for (const event of ['dragover','drop']) document.addEventListener(event, e => e.preventDefault());
+dropPanel.addEventListener('dragover',e=>{
+  if(!pending&&!current&&!input.value&&e.dataTransfer.types.includes('Files')){
+    e.dataTransfer.dropEffect='copy';dropPanel.classList.add('drop-active');
+  }else e.dataTransfer.dropEffect='none';
+});
+dropPanel.addEventListener('dragleave',e=>{if(!dropPanel.contains(e.relatedTarget))dropPanel.classList.remove('drop-active')});
+dropPanel.addEventListener('drop',e=>{
+  dropPanel.classList.remove('drop-active');
+  if(pending||current||input.value)return;
+  const files=e.dataTransfer.files;
+  if(files.length!==1){status('Drop exactly one file, not a folder or URL.',true);controls();return;}
+  const item=e.dataTransfer.items[0];
+  if(item?.webkitGetAsEntry?.()?.isDirectory){status('Folders are not supported.',true);controls();return;}
+  start('file',files[0]);
+});
 clearSession(false);
