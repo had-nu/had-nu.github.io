@@ -25,7 +25,6 @@
             .featured-essay { grid-template-columns: 1fr; gap: 1rem; }
             .featured-essay img { min-height: 0; height: auto; aspect-ratio: 2.4; }
         }
-        .cards .workbench-card { grid-column: 1 / -1; }
         .tool-menu { position: relative; margin: 0; padding: 0; border: 0; }
         .tool-menu summary {
             display: flex; align-items: center; gap: .55rem; min-height: 44px;
@@ -91,6 +90,7 @@
                     <summary>Tools &amp; Resources</summary>
                     <ul>
                         <li><a href="tools/forensics/">Web Forensic Workbench <img src="tools/forensics/workbench-stamp.svg" width="26" height="23" alt=""></a></li>
+                        <li><a href="https://app.terminus-bvm.workers.dev/" rel="noreferrer">terminus <svg class="icon external" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 18.5 5.5M5.5 5.5h13v13"/></svg></a></li>
                         <li><a href="#kustolab">KustoLab <span aria-hidden="true">↓</span></a></li>
                         <li><a href="https://github.com/had-nu/signaldesk">SignalDesk <svg class="icon external" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 18.5 5.5M5.5 5.5h13v13"/></svg></a></li>
                         <li><a href="https://github.com/had-nu/misp-playground">MISP Playground <svg class="icon external" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 18.5 5.5M5.5 5.5h13v13"/></svg></a></li>
@@ -139,10 +139,15 @@
                         <h3><a href="https://github.com/had-nu/misp-playground">MISP Playground <svg class="icon external" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 18.5 5.5M5.5 5.5h13v13"/></svg></a></h3>
                         <p>Explore public threat feeds and examine how indicators connect events across different sources.</p>
                     </article>
-                    <article class="card workbench-card">
+                    <article class="card">
                         <div class="symbol"><img src="tools/forensics/workbench-stamp.svg" width="34" height="30" alt=""><span>Digital forensics</span></div>
                         <h3><a href="tools/forensics/">Web Forensic Workbench <span aria-hidden="true">→</span></a></h3>
                         <p>Inspect raw bytes, locate invisible characters and calculate SHA-256 hashes directly in your browser. Files stay on your device.</p>
+                    </article>
+                    <article class="card">
+                        <div class="symbol"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 6 6 6-6 6m9 0h7"/></svg><span>Browser VM</span></div>
+                        <h3><a href="https://app.terminus-bvm.workers.dev/" rel="noreferrer">terminus <svg class="icon external" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 18.5 5.5M5.5 5.5h13v13"/></svg></a></h3>
+                        <p>Boot a disposable Alpine Linux VM in your browser. Practise command-line investigation and inspect synthetic files without a server-side shell.</p>
                     </article>
                 </div>
             </section>
