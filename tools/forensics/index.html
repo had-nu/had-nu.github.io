@@ -21,7 +21,7 @@
   <link rel="canonical" href="https://had-nu.github.io/tools/forensics/">
   <link rel="icon" href="workbench-stamp.svg" type="image/svg+xml" sizes="any">
   <link rel="stylesheet" href="../../css/portfolio.css">
-  <link rel="stylesheet" href="workbench.css?v=p1">
+  <link rel="stylesheet" href="workbench.css?v=p1-hashin">
   <script type="module" src="app.js?v=p1"></script>
 </head>
 <body>
@@ -153,6 +153,20 @@
           <ol id="journal-list"></ol>
           <div class="actions"><button id="journal-json" type="button">Export log JSON</button><button id="journal-txt" type="button">Export log TXT</button><button id="journal-md" type="button">Export log Markdown</button></div>
         </section>
+      </section>
+      <section id="hashin" class="practice hashin-card" aria-labelledby="hashin-label">
+        <div class="hashin-heading">
+          <div>
+            <div class="row"><h2 class="label" id="hashin-label">HashIn</h2><span class="availability">Offline Go CLI</span></div>
+            <h3>Working with a larger collection?</h3>
+          </div>
+          <img class="hashin-stamp" src="hashin-stamp.svg" width="128" height="128" alt="">
+        </div>
+        <p>For recursive inventories beyond the browser, HashIn is designed to scan authorised directories and mounted filesystems locally, compute SHA-256 hashes, record metadata and group duplicate candidates.</p>
+        <div class="lab-links">
+          <a class="action" href="https://github.com/had-nu/hashin" rel="noopener noreferrer">Explore HashIn on GitHub <svg class="icon external" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 18.5 5.5M5.5 5.5h13v13"/></svg></a>
+        </div>
+        <p class="hint">A separate tool for local filesystem inventory, not a browser upload or a forensic acquisition utility.</p>
       </section>
       <details>
         <summary>Optional local command-line toolkit</summary>

@@ -171,3 +171,13 @@ summary { color: var(--link); width: fit-content; }
 .crop-grid input { width: 100%; }
 #journal-list { max-height: 15rem; overflow: auto; padding-left: 1.5rem; font: .8rem/1.6 var(--mono); overflow-wrap: anywhere; }
 @media(max-width:610px){ .crop-grid {grid-template-columns: repeat(2,1fr)} .tool-body {padding:.7rem} }
+
+/* Companion CLI card uses the portfolio's existing practice panel. */
+.hashin-card .hashin-heading { display: grid; grid-template-columns: minmax(0,1fr) clamp(3.75rem,10vw,7rem); gap: 1.15rem; align-items: center; }
+.hashin-card .row { justify-content: flex-start; margin-bottom: .65rem; }
+.hashin-card h3 { margin-bottom: .55rem; }
+.hashin-stamp { display: block; width: 100%; height: auto; }
+.hashin-card .lab-links { margin-top: 1rem; }
+@media (max-width: 460px) {
+    .hashin-card .hashin-heading { gap: .75rem; }
+}
